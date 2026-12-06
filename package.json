@@ -1,0 +1,17 @@
+{
+  "name": "usak-fizyoterapi-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fizyoterapist Furkan Erduru - Yiğit Gökce kurumsal web sitesi",
+  "scripts": {
+    "build": "tsx src/build.ts",
+    "typecheck": "tsc --noEmit",
+    "preview": "php -S localhost:8080 -t dist"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "sharp": "^0.35.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.6.0"
+  }
+}
