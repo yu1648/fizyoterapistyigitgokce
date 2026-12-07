@@ -7,10 +7,10 @@ const DATA_FILE = DATA_DIR . '/talepler.data.php';
 const GUARD = "<?php http_response_code(404); exit; ?>\n";
 
 const SERVICES = [
-    'omurga-ve-eklem-agrilari'          => 'Omurga ve Eklem Ağrıları',
+    'ortopedik-fizyoterapi'             => 'Ortopedik Fizyoterapi',
     'manuel-terapi'                     => 'Manuel Terapi',
     'postur-ve-egzersiz-programlari'    => 'Postür ve Egzersiz Programları',
-    'sporcu-sagligi-ve-rehabilitasyonu' => 'Sporcu Sağlığı ve Rehabilitasyonu',
+    'sporcu-fizyoterapi'                => 'Sporcu Fizyoterapi',
     'norolojik-rehabilitasyon'          => 'Nörolojik Rehabilitasyon',
     'evde-fizik-tedavi'                 => 'Evde Fizik Tedavi',
     'bilgi'                             => 'Genel bilgi',

@@ -28,8 +28,10 @@ ErrorDocument 404 /404.html
   RewriteRule ^(.*[^/])$ /$1/ [L,R=301]
 
   # 5) Eski adresler
-  RewriteRule ^hakkimizda/?$ /hakkimda/ [L,R=301]
-  RewriteRule ^uzmanlarimiz/?$ /hakkimda/ [L,R=301]
+  RewriteRule ^hakkimda/?$ /hakkimizda/ [L,R=301]
+  RewriteRule ^uzmanlarimiz/?$ /hakkimizda/ [L,R=301]
+  RewriteRule ^hizmetlerimiz/omurga-ve-eklem-agrilari/?$ /hizmetlerimiz/ortopedik-fizyoterapi/ [L,R=301]
+  RewriteRule ^hizmetlerimiz/sporcu-sagligi-ve-rehabilitasyonu/?$ /hizmetlerimiz/sporcu-fizyoterapi/ [L,R=301]
 
   # 6) Form verilerine ve yapılandırma dosyalarına doğrudan erişimi engelle
   RewriteRule ^api/data/ - [F,L]

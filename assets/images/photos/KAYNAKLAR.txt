@@ -1,6 +1,5 @@
 Fotoğraf kaynakları (Pexels Lisansı — https://www.pexels.com/license/)
 
-hero: Kampus Production — https://www.pexels.com/photo/6922131/
 hakkimizda: Fatih Ustaosmanoğlu — https://www.pexels.com/photo/19440815/
 yaklasim: Jsme MILA — https://www.pexels.com/photo/18429415/
 hizmet-omurga: Funkcinės Terapijos Centras — https://www.pexels.com/photo/20860586/
