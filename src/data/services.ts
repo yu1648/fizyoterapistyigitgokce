@@ -19,13 +19,13 @@ export type Service = {
 
 export const services: Service[] = [
   {
-    slug: "omurga-ve-eklem-agrilari",
-    title: "Omurga ve Eklem Ağrıları",
-    short: "Bel, boyun, sırt, omuz ve diz kaynaklı ağrılarda kişiye özel değerlendirme ve fizyoterapi programı.",
+    slug: "ortopedik-fizyoterapi",
+    title: "Ortopedik Fizyoterapi",
+    short: "Kas-iskelet sistemi rahatsızlıkları; bel, boyun, omuz ve diz ağrıları için kişiye özel fizyoterapi programları.",
     photo: "hizmet-omurga",
     photoAlt: "Fizyoterapistin bel ağrısı yaşayan bir danışanın sırt bölgesini değerlendirmesi",
     icon: "spine",
-    seoTitle: "Uşak Bel ve Boyun Ağrısı Fizyoterapi | Omurga ve Eklem Ağrıları",
+    seoTitle: "Uşak Ortopedik Fizyoterapi | Bel, Boyun ve Eklem Ağrıları – Fzt. Yiğit Gökce",
     seoDesc:
       "Uşak'ta bel, boyun, sırt, omuz ve diz ağrılarına yönelik kişiye özel fizyoterapi ve egzersiz programları. Randevu için arayın.",
     intro:
@@ -46,7 +46,7 @@ export const services: Service[] = [
   {
     slug: "manuel-terapi",
     title: "Manuel Terapi",
-    short: "Eklem ve yumuşak dokulara yönelik, el ile uygulanan fizyoterapi teknikleri.",
+    short: "Ağrı yönetimi, eklem hareketliliği ve fonksiyonel iyileşme için el ile uygulanan teknikler.",
     photo: "hizmet-manuel",
     photoAlt: "Fizyoterapistin danışanın boyun ve omuz bölgesine manuel uygulama yapması",
     icon: "hands",
@@ -92,13 +92,13 @@ export const services: Service[] = [
     ],
   },
   {
-    slug: "sporcu-sagligi-ve-rehabilitasyonu",
-    title: "Sporcu Sağlığı ve Rehabilitasyonu",
-    short: "Spor yaralanmaları sonrası rehabilitasyon ve sporcuya özel kuvvet, denge ve hareket çalışmaları.",
+    slug: "sporcu-fizyoterapi",
+    title: "Sporcu Fizyoterapi",
+    short: "Spor yaralanmaları sonrası rehabilitasyon ve performansı destekleyen kişiye özel çalışmalar.",
     photo: "hizmet-sporcu",
     photoAlt: "Fizyoterapistin sporcu bir danışanla bacak rehabilitasyon egzersizi yapması",
     icon: "sport",
-    seoTitle: "Uşak Sporcu Rehabilitasyonu | Spor Yaralanmaları Fizyoterapi",
+    seoTitle: "Uşak Sporcu Fizyoterapi | Spor Yaralanmaları Rehabilitasyonu – Fzt. Yiğit Gökce",
     seoDesc:
       "Uşak'ta sporcu sağlığı ve rehabilitasyonu: spor yaralanmaları sonrası fizyoterapi, kuvvet, denge ve sahaya dönüş hazırlığı.",
     intro:
@@ -155,5 +155,8 @@ export const services: Service[] = [
     approach: [],
   },
 ];
+
+const ORDER = ["ortopedik-fizyoterapi", "sporcu-fizyoterapi", "manuel-terapi", "postur-ve-egzersiz-programlari", "norolojik-rehabilitasyon", "evde-fizik-tedavi"];
+services.sort((a, b) => ORDER.indexOf(a.slug) - ORDER.indexOf(b.slug));
 
 export const serviceBySlug = (slug: string) => services.find((s) => s.slug === slug)!;

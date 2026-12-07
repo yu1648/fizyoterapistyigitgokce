@@ -60,9 +60,8 @@ export const waLink = (text = "Merhaba, randevu hakkında bilgi almak istiyorum.
   `https://wa.me/${waNumber()}?text=${encodeURIComponent(text)}`;
 
 export const nav = [
-  { href: "/", label: "Ana Sayfa" },
+  { href: "/", label: "Anasayfa" },
   { href: "/hizmetlerimiz/", label: "Hizmetlerimiz" },
-  { href: "/hakkimda/", label: "Hakkımda" },
-  { href: "/evde-fizik-tedavi/", label: "Evde Fizik Tedavi" },
+  { href: "/hakkimizda/", label: "Hakkımızda" },
   { href: "/iletisim/", label: "İletişim" },
 ];

@@ -46,10 +46,13 @@ async function buildPhotos() {
       continue;
     }
     const base = await sharp(src).rotate().toBuffer();
-    for (const w of [640, 1200, 1920]) {
-      const img = sharp(base).resize({ width: w, withoutEnlargement: true });
-      await img.clone().webp({ quality: w >= 1920 ? 72 : 76 }).toFile(path.join(out, `${slot.name}-${w}.webp`));
-      await img.clone().jpeg({ quality: 78, mozjpeg: true, progressive: true }).toFile(path.join(out, `${slot.name}-${w}.jpg`));
+    const srcW = (await sharp(base).metadata()).width ?? 0;
+    const widths = srcW >= 1600 ? [640, 1200, 1920] : [640, 1200];
+    for (const w of widths) {
+      await sharp(base)
+        .resize({ width: w, withoutEnlargement: true })
+        .webp({ quality: w >= 1920 ? 70 : 74, effort: 6 })
+        .toFile(path.join(out, `${slot.name}-${w}.webp`));
     }
     report.push(`✔  ${slot.name}`);
     if (slot.source) credits.push(`${slot.name}: ${slot.credit} — ${slot.source}`);
@@ -119,7 +122,7 @@ async function buildPages(version: string) {
     ...services
       .filter((s) => s.slug !== "evde-fizik-tedavi")
       .map((s) => ({ route: `/hizmetlerimiz/${s.slug}/`, html: pages.serviceDetail(s), priority: "0.8" })),
-    { route: "/hakkimda/", html: pages.about(), priority: "0.7" },
+    { route: "/hakkimizda/", html: pages.about(), priority: "0.7" },
     { route: "/evde-fizik-tedavi/", html: pages.homeCare(), priority: "0.9" },
     { route: "/iletisim/", html: pages.contact(), priority: "0.9" },
     { route: "/kvkk/", html: pages.kvkk(), priority: "0.2" },

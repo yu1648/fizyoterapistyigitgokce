@@ -7,7 +7,7 @@
  * serbest, kaynak gösterme zorunlu değil). Kliniğin kendi mekânı değildir.
  */
 export const photoSlots: { name: string; pos?: string; credit: string; source: string }[] = [
-  { name: "hero", pos: "70% 40%", credit: "Kampus Production", source: "https://www.pexels.com/photo/6922131/" },
+  { name: "hero", pos: "50% 35%", credit: "", source: "" },
   { name: "hakkimizda", pos: "55% 35%", credit: "Fatih Ustaosmanoğlu", source: "https://www.pexels.com/photo/19440815/" },
   { name: "yaklasim", pos: "50% 55%", credit: "Jsme MILA", source: "https://www.pexels.com/photo/18429415/" },
   { name: "hizmet-omurga", pos: "50% 50%", credit: "Funkcinės Terapijos Centras", source: "https://www.pexels.com/photo/20860586/" },

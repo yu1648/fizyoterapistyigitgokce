@@ -528,3 +528,40 @@ h3 { font-size: 1.1rem; font-weight: 650; }
 .footer-contact li { align-items: center; }
 .hide-sm { display: none; }
 @media (min-width: 640px) { .hide-sm { display: inline-flex; } }
+
+/* ==========================================================================
+   Tasarım güncellemesi (müşteri örneğine göre)
+   ========================================================================== */
+.hero h1 { color: #1d4a48; max-width: 13ch; }
+.hero__lead { color: #2f3d43; }
+.hero__actions .btn { min-width: 190px; min-height: 54px; font-size: 1.02rem; }
+
+/* Hizmet kartları: ikonlu beyaz kartlar */
+.services-title { margin: 0; font-size: clamp(1.6rem, 1.1rem + 2vw, 2.4rem); color: #1d4a48; }
+.service-card { display: grid; grid-template-columns: 52px 1fr; grid-template-rows: auto 1fr; column-gap: 0.95rem; align-content: start; padding: 1.15rem 1.15rem 1.15rem; border-radius: 22px; box-shadow: 0 2px 4px rgb(25 51 66 / 4%), 0 10px 28px rgb(25 51 66 / 7%); }
+.service-card__ico { display: grid; grid-row: span 2; width: 52px; height: 52px; border-radius: 16px; place-items: center; background: var(--mint); color: var(--petrol); margin: 0; box-shadow: none; }
+.service-card__ico .ico { width: 26px; height: 26px; }
+.service-card h3 { font-size: 1.08rem; color: #1d4a48; margin: 0.15rem 0 0.35rem; }
+.service-card p { -webkit-line-clamp: unset; display: block; padding-right: 1.5rem; }
+.service-card__more { display: block; position: absolute; right: 1.1rem; bottom: 1rem; }
+.service-card__more .ico { width: 22px; height: 22px; }
+.split__media--portrait .photo img { object-position: 50% 20%; }
+@media (min-width: 640px) {
+  .service-card { grid-template-columns: 1fr; grid-template-rows: none; padding: 1.5rem 1.5rem 3.25rem; }
+  .service-card__ico { grid-row: auto; width: 60px; height: 60px; margin: 0 0 1.1rem; box-shadow: none; }
+  .service-card__ico .ico { width: 30px; height: 30px; }
+  .service-card h3 { font-size: 1.2rem; margin-top: 0; }
+  .service-card p { padding-right: 0; }
+  .service-card__more { right: 1.5rem; bottom: 1.25rem; }
+}
+
+/* Masaüstü hero: fotoğraf sağda, solda yumuşak beyaz geçiş */
+@media (min-width: 900px) {
+  .hero { min-height: clamp(520px, 72vh, 680px); background: linear-gradient(90deg, #f6faf8 0%, #f8f9f6 100%); }
+  .hero__media { left: 38%; }
+  .hero__media::after { background: linear-gradient(90deg, #f6faf8 0%, rgb(246 250 248 / 70%) 14%, rgb(246 250 248 / 0) 34%); }
+  .hero__text { max-width: 540px; }
+  .split__media--portrait { max-width: 440px; justify-self: center; width: 100%; }
+}
+@media (min-width: 1400px) { .hero__media { left: 42%; } }
+.prose-grid > *, .detail-grid > *, .expert > *, .split > * { min-width: 0; }

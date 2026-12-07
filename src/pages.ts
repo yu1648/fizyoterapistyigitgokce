@@ -156,13 +156,10 @@ const serviceCards = () => `
       (s) => `
   <li>
     <a class="service-card" href="${serviceHref(s)}">
-      <div class="service-card__media">${pic(s.photo, s.photoAlt, { ratio: "3/2", sizes: "(min-width:1024px) 31vw, (min-width:640px) 46vw, 34vw" })}</div>
-      <div class="service-card__body">
-        <span class="service-card__ico">${icon(s.icon)}</span>
-        <h3>${s.title}</h3>
-        <p>${s.short}</p>
-        <span class="service-card__more" aria-hidden="true">${icon("arrow")}</span>
-      </div>
+      <span class="service-card__ico">${icon(s.icon)}</span>
+      <h3>${s.title}</h3>
+      <p>${s.short}</p>
+      <span class="service-card__more" aria-hidden="true">${icon("arrow")}</span>
     </a>
   </li>`,
     )
@@ -205,21 +202,14 @@ export const home = () => {
   ];
   const body = `
 <section class="hero">
-  <div class="hero__media">${pic("hero", "Fizyoterapi eşliğinde esneme egzersizi yapan orta yaşlı bir erkek", { eager: true, sizes: "100vw", big: true })}</div>
+  <div class="hero__media">${pic("hero", "Fizyoterapist Yiğit Gökce'nin yaşlı bir kadın danışanla egzersiz çalışması", { eager: true, sizes: "(min-width:900px) 60vw, 100vw" })}</div>
   <div class="container hero__inner">
     <div class="hero__text">
-      <p class="hero__eyebrow"><span class="dot" aria-hidden="true"></span>Uşak · Fizyoterapi ve Rehabilitasyon</p>
-      <h1>Sağlıklı Hareket, Daha Güçlü Bir Yaşam.</h1>
-      <p class="hero__lead">Uşak'ta kişiye özel fizyoterapi ve rehabilitasyon uygulamalarıyla hareket kabiliyetinizi destekliyor, yaşam kalitenizi artırmaya yönelik profesyonel çözümler sunuyoruz.</p>
+      <h1>Sağlıklı Hareket, Ağrısız Yaşam</h1>
+      <p class="hero__lead">Uşak'ta uzman fizyoterapi hizmetleri ile yaşam kalitenizi artırın, sağlığınıza kavuşun.</p>
       <div class="hero__actions">
-        ${btn("/iletisim/#randevu", "Randevu Al", "primary", "calendar")}
-        ${btn("/hizmetlerimiz/", "Hizmetlerimizi Keşfedin", "ghost", "arrow")}
+        ${btn("/iletisim/#randevu", "Randevu Al", "primary", "", "data-hero-cta")}
       </div>
-      <ul class="hero__facts">
-        <li>${icon("clock")}<span><strong>Pzt – Cmt</strong> 08:00 – 21:00</span></li>
-        <li>${icon("home")}<span><strong>Klinikte</strong> ve evde</span></li>
-        <li>${icon("wheelchair")}<span><strong>Erişilebilir</strong> klinik</span></li>
-      </ul>
     </div>
   </div>
 </section>
@@ -227,7 +217,7 @@ export const home = () => {
 <section class="section section--mint" aria-labelledby="hizmet-baslik">
   <div class="container">
     <div class="sec-head-row">
-      ${sectionHead("Hizmetlerimiz", '<span id="hizmet-baslik">Her İhtiyaca Yönelik Fizyoterapi</span>', "Değerlendirme sonrasında ihtiyacınıza en uygun uygulamalar bir araya getirilir.")}
+      <h2 id="hizmet-baslik" class="services-title">Hizmetlerimiz</h2>
       <a class="btn btn--ghost hide-sm" href="/hizmetlerimiz/"><span>Tüm Hizmetler</span>${icon("arrow")}</a>
     </div>
     ${serviceCards()}
@@ -236,9 +226,9 @@ export const home = () => {
 
 <section class="section" aria-labelledby="tanitim-baslik">
   <div class="container split">
-    <div class="split__media">${pic("hakkimizda", "Fizyoterapistin bir danışana omurga modeli üzerinden bilgi vermesi", { ratio: "4/5", sizes: "(min-width:1024px) 42vw, 100vw" })}</div>
+    <div class="split__media split__media--portrait">${pic("yigit-gokce", "Fizyoterapist Yiğit Gökce", { ratio: "4/5", sizes: "(min-width:1024px) 420px, 100vw" })}</div>
     <div class="split__text">
-      <p class="kicker">Hakkımda</p>
+      <p class="kicker">Hakkımızda</p>
       <h2 id="tanitim-baslik">Hareket Özgürlüğünüz İçin Yanınızdayız.</h2>
       <p class="lead">Fizyoterapist Yiğit Gökce, Uşak'ta her danışanı kendi ihtiyaçları ve hedefleriyle birlikte ele alan bir fizyoterapi anlayışıyla çalışır.</p>
       <p>Süreç ayrıntılı bir değerlendirmeyle başlar. Şikâyetleriniz, günlük yaşam alışkanlıklarınız ve hedefleriniz dinlendikten sonra size özel bir uygulama ve egzersiz planı hazırlanır. Her aşamada ne yapıldığı ve neden yapıldığı açıkça paylaşılır.</p>
@@ -247,7 +237,7 @@ export const home = () => {
         <li>${icon("check")}<span>Danışan odaklı, açık ve anlaşılır iletişim</span></li>
         <li>${icon("check")}<span>Klinikte ve ev ortamında fizyoterapi imkânı</span></li>
       </ul>
-      ${btn("/hakkimda/", "Daha Fazla Bilgi", "text", "arrow")}
+      ${btn("/hakkimizda/", "Daha Fazla Bilgi", "text", "arrow")}
     </div>
   </div>
 </section>
@@ -321,21 +311,19 @@ ${contactSummary()}
 
 /* ---------------- HAKKIMDA ---------------- */
 export const about = () => {
-  const crumbs = [{ href: "/hakkimda/", label: "Hakkımda" }];
+  const crumbs = [{ href: "/hakkimizda/", label: "Hakkımızda" }];
   const meta: PageMeta = {
-    path: "/hakkimda/",
-    title: "Hakkımda | Fizyoterapist Yiğit Gökce – Uşak",
+    path: "/hakkimizda/",
+    title: "Hakkımızda | Fizyoterapist Yiğit Gökce – Uşak",
     description: "Fizyoterapist Yiğit Gökce: Uşak'ta kişiye özel değerlendirme ve danışan odaklı yaklaşımla klinikte ve evde fizyoterapi ve rehabilitasyon.",
     jsonLd: [crumbSchema(crumbs), { "@context": "https://schema.org", "@type": "Person", name: site.person, jobTitle: site.title, telephone: site.phoneE164, sameAs: [site.instagram.url], worksFor: { "@id": orgId } }],
-    preload: "hakkimizda",
   };
   const body = `
 ${pageHero({
-  kicker: "Hakkımda",
+  kicker: "Hakkımızda",
   title: "Hareket Özgürlüğünüz İçin Yanınızdayız.",
   lead: "Uşak'ta her danışanı kendi ihtiyaçları ve hedefleriyle ele alan, güvene dayalı bir fizyoterapi anlayışı.",
   crumbs,
-  photo: { name: "hakkimizda", alt: "Fizyoterapistin bir danışana omurga modeli üzerinden bilgi vermesi" },
 })}
 <section class="section">
   <div class="container prose-grid">

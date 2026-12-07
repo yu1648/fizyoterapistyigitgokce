@@ -12,7 +12,8 @@ export const brand = (variant: "dark" | "light" = "dark", tag: "a" | "div" = "a"
   <img src="/assets/images/${variant === "light" ? "logo-light" : "logo"}.png" alt="Fizyoterapist Yiğit Gökce logosu" width="1044" height="375" class="brand__logo"${tag === "a" ? ' fetchpriority="high"' : ' loading="lazy"'}>
 </${tag}>`;
 
-/** Optimize edilmiş fotoğraf. Kaynak: photos/<name>.jpg → /assets/images/photos/<name>-{640,1200,1920}.{webp,jpg} */
+/** Optimize edilmiş fotoğraf (WebP). Kaynak: photos/<name>.jpg → /assets/images/photos/<name>-{640,1200[,1920]}.webp */
+const WIDE = new Set(["evde-fizik-tedavi"]);
 export const pic = (
   name: string,
   alt: string,
@@ -20,11 +21,9 @@ export const pic = (
 ) => {
   const sizes = opts.sizes ?? "(min-width: 1024px) 50vw, 100vw";
   const b = `/assets/images/photos/${name}`;
-  const big = opts.big ? `, ${b}-1920.webp 1920w` : "";
-  const bigJ = opts.big ? `, ${b}-1920.jpg 1920w` : "";
+  const big = opts.big && WIDE.has(name) ? `, ${b}-1920.webp 1920w` : "";
   return `<picture class="photo ${opts.cls ?? ""}"${opts.ratio ? ` style="--ratio:${opts.ratio}"` : ""}>
-  <source type="image/webp" srcset="${b}-640.webp 640w, ${b}-1200.webp 1200w${big}" sizes="${sizes}">
-  <img src="${b}-1200.jpg" srcset="${b}-640.jpg 640w, ${b}-1200.jpg 1200w${bigJ}" sizes="${sizes}" alt="${esc(alt)}" style="object-position:${photoPos(name)}" ${
+  <img src="${b}-1200.webp" srcset="${b}-640.webp 640w, ${b}-1200.webp 1200w${big}" sizes="${sizes}" alt="${esc(alt)}" style="object-position:${photoPos(name)}" ${
     opts.eager ? 'fetchpriority="high"' : 'loading="lazy"'
   } decoding="async" width="1200" height="800">
 </picture>`;
@@ -196,7 +195,7 @@ ${meta.noindex ? '<meta name="robots" content="noindex, follow">' : `<link rel="
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/montserrat.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="/assets/fonts/sourcesans3.woff" as="font" type="font/woff" crossorigin>
-${meta.preload ? `<link rel="preload" as="image" type="image/webp" imagesrcset="/assets/images/photos/${meta.preload}-640.webp 640w, /assets/images/photos/${meta.preload}-1200.webp 1200w, /assets/images/photos/${meta.preload}-1920.webp 1920w" imagesizes="100vw">` : ""}
+${meta.preload ? `<link rel="preload" as="image" type="image/webp" imagesrcset="/assets/images/photos/${meta.preload}-640.webp 640w, /assets/images/photos/${meta.preload}-1200.webp 1200w${["evde-fizik-tedavi"].includes(meta.preload) ? `, /assets/images/photos/${meta.preload}-1920.webp 1920w` : ""}" imagesizes="100vw">` : ""}
 <link rel="stylesheet" href="/assets/css/main.css?v=__V__">
 ${(meta.jsonLd ?? []).map((j) => `<script type="application/ld+json">${JSON.stringify(j)}</script>`).join("\n")}
 </head>
