@@ -18,6 +18,8 @@ export const photoSlots: { name: string; pos?: string; credit: string; source: s
   { name: "hizmet-evde", pos: "50% 55%", credit: "Jsme MILA", source: "https://www.pexels.com/photo/29372734/" },
   { name: "evde-fizik-tedavi", pos: "70% 40%", credit: "Jsme MILA", source: "https://www.pexels.com/photo/29372730/" },
   { name: "orta-yas", pos: "56% 50%", credit: "Kampus Production", source: "https://www.pexels.com/photo/6111608/" },
+  { name: "yigit-yasli", pos: "55% 35%", credit: "", source: "" },
+  { name: "yigit-manuel", pos: "50% 35%", credit: "", source: "" },
   /** İsteğe bağlı: Yiğit Gökce'nin gerçek portresi. photos/yigit-gokce.jpg eklenirse sitede kullanılır. */
   { name: "yigit-gokce", pos: "50% 20%", credit: "", source: "" },
 ];

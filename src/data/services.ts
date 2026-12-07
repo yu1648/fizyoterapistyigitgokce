@@ -15,11 +15,13 @@ export type Service = {
   forWhom: string[];
   approach: { title: string; text: string }[];
   note?: string;
+  detailPhoto?: { name: string; alt: string };
 };
 
 export const services: Service[] = [
   {
     slug: "ortopedik-fizyoterapi",
+    detailPhoto: { name: "yigit-yasli", alt: "Fizyoterapist Yiğit Gökce'nin yaşlı bir kadın danışanın omuz hareketini değerlendirmesi" },
     title: "Ortopedik Fizyoterapi",
     short: "Kas-iskelet sistemi rahatsızlıkları; bel, boyun, omuz ve diz ağrıları için kişiye özel fizyoterapi programları.",
     photo: "hizmet-omurga",
@@ -45,6 +47,7 @@ export const services: Service[] = [
   },
   {
     slug: "manuel-terapi",
+    detailPhoto: { name: "yigit-manuel", alt: "Fizyoterapist Yiğit Gökce'nin genç bir danışana omuz bölgesinde manuel terapi uygulaması" },
     title: "Manuel Terapi",
     short: "Ağrı yönetimi, eklem hareketliliği ve fonksiyonel iyileşme için el ile uygulanan teknikler.",
     photo: "hizmet-manuel",

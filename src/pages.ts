@@ -195,7 +195,7 @@ export const home = () => {
     preload: "hero",
   };
   const ages = [
-    { photo: "hizmet-postur", label: "Genç yetişkinler", alt: "Genç bir danışanın fizyoterapist eşliğinde egzersiz yapması" },
+    { photo: "yigit-manuel", label: "Genç yetişkinler", alt: "Fizyoterapist Yiğit Gökce'nin genç bir danışana manuel terapi uygulaması" },
     { photo: "orta-yas", label: "Orta yaş", alt: "Orta yaşlı bir erkeğin direnç bandıyla fizyoterapi egzersizi yapması" },
     { photo: "hizmet-sporcu", label: "Sporcular", alt: "Sporcu bir danışanın rehabilitasyon egzersizi" },
     { photo: "hizmet-norolojik", label: "İleri yaş", alt: "Yaşlı bir kadının yürüteçle yürüme çalışması" },
@@ -265,7 +265,7 @@ export const home = () => {
 
 <section class="section section--deep" aria-labelledby="yaklasim-baslik">
   <div class="container split split--reverse">
-    <div class="split__media">${pic("yaklasim", "Yaşlı bir kadın danışanın el ele tutularak dinlendiği samimi bir an", { ratio: "4/5", sizes: "(min-width:1024px) 42vw, 100vw" })}</div>
+    <div class="split__media">${pic("yigit-yasli", "Fizyoterapist Yiğit Gökce'nin yaşlı bir kadın danışanın omuz hareketini değerlendirmesi", { ratio: "4/5", sizes: "(min-width:1024px) 42vw, 100vw" })}</div>
     <div class="split__text">
       <p class="kicker kicker--light">Danışan Odaklı Yaklaşım</p>
       <h2 id="yaklasim-baslik">Her Danışanımız, Kendine Özel Bir Yaklaşımı Hak Eder.</h2>
@@ -388,6 +388,7 @@ ${pageHero({ kicker: "Hizmetlerimiz", title: s.title, lead: s.short, crumbs, pho
 <section class="section">
   <div class="container detail-grid">
     <div class="prose">
+      ${s.detailPhoto ? `<figure class="detail-photo">${pic(s.detailPhoto.name, s.detailPhoto.alt, { ratio: "4/3", sizes: "(min-width:1024px) 640px, 100vw" })}</figure>` : ""}
       <h2>Bu hizmet nedir?</h2>
       <p>${s.intro}</p>
       <h2>Kimler için uygundur?</h2>
