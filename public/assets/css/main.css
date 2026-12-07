@@ -565,3 +565,21 @@ h3 { font-size: 1.1rem; font-weight: 650; }
 }
 @media (min-width: 1400px) { .hero__media { left: 42%; } }
 .prose-grid > *, .detail-grid > *, .expert > *, .split > * { min-width: 0; }
+/* Geniş hero görseli: kenardan kenara arka plan */
+@media (min-width: 900px) {
+  .hero { min-height: clamp(540px, 76vh, 720px); }
+  .hero__media, .hero__media { left: 0; }
+  .hero__media::after { background: linear-gradient(90deg, rgb(248 249 246 / 97%) 0%, rgb(248 249 246 / 88%) 26%, rgb(248 249 246 / 40%) 42%, rgb(248 249 246 / 0) 56%); }
+}
+@media (min-width: 1400px) { .hero__media { left: 0; } }
+@media (min-width: 900px) {
+  .hero__media { left: 34%; }
+  .hero__media::after { background: linear-gradient(90deg, #f8f9f6 0%, rgb(248 249 246 / 75%) 10%, rgb(248 249 246 / 0) 30%); }
+  .hero { background: #f8f9f6; }
+}
+@media (min-width: 1400px) { .hero__media { left: 38%; } }
+@media (min-width: 900px) and (max-width: 1199.98px) {
+  .hero__media { left: 44%; }
+  .hero__text { max-width: 400px; }
+  .hero h1 { font-size: 2.5rem; }
+}

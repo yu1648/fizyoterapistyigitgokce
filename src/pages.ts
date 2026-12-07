@@ -202,7 +202,7 @@ export const home = () => {
   ];
   const body = `
 <section class="hero">
-  <div class="hero__media">${pic("hero", "Fizyoterapist Yiğit Gökce'nin yaşlı bir kadın danışanla egzersiz çalışması", { eager: true, sizes: "(min-width:900px) 60vw, 100vw" })}</div>
+  <div class="hero__media">${pic("hero", "Fizyoterapist Yiğit Gökce'nin yaşlı bir kadın danışanla egzersiz çalışması", { eager: true, sizes: "100vw", big: true })}</div>
   <div class="container hero__inner">
     <div class="hero__text">
       <h1>Sağlıklı Hareket, Ağrısız Yaşam</h1>

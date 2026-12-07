@@ -7,7 +7,7 @@
  * serbest, kaynak gösterme zorunlu değil). Kliniğin kendi mekânı değildir.
  */
 export const photoSlots: { name: string; pos?: string; credit: string; source: string }[] = [
-  { name: "hero", pos: "50% 35%", credit: "", source: "" },
+  { name: "hero", pos: "62% 30%", credit: "", source: "" },
   { name: "hakkimizda", pos: "55% 35%", credit: "Fatih Ustaosmanoğlu", source: "https://www.pexels.com/photo/19440815/" },
   { name: "yaklasim", pos: "50% 55%", credit: "Jsme MILA", source: "https://www.pexels.com/photo/18429415/" },
   { name: "hizmet-omurga", pos: "50% 50%", credit: "Funkcinės Terapijos Centras", source: "https://www.pexels.com/photo/20860586/" },
@@ -19,7 +19,7 @@ export const photoSlots: { name: string; pos?: string; credit: string; source: s
   { name: "evde-fizik-tedavi", pos: "70% 40%", credit: "Jsme MILA", source: "https://www.pexels.com/photo/29372730/" },
   { name: "orta-yas", pos: "56% 50%", credit: "Kampus Production", source: "https://www.pexels.com/photo/6111608/" },
   /** İsteğe bağlı: Yiğit Gökce'nin gerçek portresi. photos/yigit-gokce.jpg eklenirse sitede kullanılır. */
-  { name: "yigit-gokce", pos: "50% 25%", credit: "", source: "" },
+  { name: "yigit-gokce", pos: "50% 20%", credit: "", source: "" },
 ];
 
 export const photoPos = (name: string) => photoSlots.find((p) => p.name === name)?.pos ?? "50% 50%";

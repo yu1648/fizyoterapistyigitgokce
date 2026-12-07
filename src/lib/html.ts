@@ -13,7 +13,7 @@ export const brand = (variant: "dark" | "light" = "dark", tag: "a" | "div" = "a"
 </${tag}>`;
 
 /** Optimize edilmiş fotoğraf (WebP). Kaynak: photos/<name>.jpg → /assets/images/photos/<name>-{640,1200[,1920]}.webp */
-const WIDE = new Set(["evde-fizik-tedavi"]);
+const WIDE = new Set(["hero", "evde-fizik-tedavi"]);
 export const pic = (
   name: string,
   alt: string,
@@ -195,7 +195,7 @@ ${meta.noindex ? '<meta name="robots" content="noindex, follow">' : `<link rel="
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/montserrat.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="/assets/fonts/sourcesans3.woff" as="font" type="font/woff" crossorigin>
-${meta.preload ? `<link rel="preload" as="image" type="image/webp" imagesrcset="/assets/images/photos/${meta.preload}-640.webp 640w, /assets/images/photos/${meta.preload}-1200.webp 1200w${["evde-fizik-tedavi"].includes(meta.preload) ? `, /assets/images/photos/${meta.preload}-1920.webp 1920w` : ""}" imagesizes="100vw">` : ""}
+${meta.preload ? `<link rel="preload" as="image" type="image/webp" imagesrcset="/assets/images/photos/${meta.preload}-640.webp 640w, /assets/images/photos/${meta.preload}-1200.webp 1200w${["hero", "evde-fizik-tedavi"].includes(meta.preload) ? `, /assets/images/photos/${meta.preload}-1920.webp 1920w` : ""}" imagesizes="100vw">` : ""}
 <link rel="stylesheet" href="/assets/css/main.css?v=__V__">
 ${(meta.jsonLd ?? []).map((j) => `<script type="application/ld+json">${JSON.stringify(j)}</script>`).join("\n")}
 </head>
