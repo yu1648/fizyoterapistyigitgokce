@@ -583,3 +583,7 @@ h3 { font-size: 1.1rem; font-weight: 650; }
   .hero__text { max-width: 400px; }
   .hero h1 { font-size: 2.5rem; }
 }
+.detail-photo { margin: 0 0 2rem; }
+.detail-photo .photo { box-shadow: var(--shadow); }
+.age .photo img[src*="yigit-manuel"] { object-position: 40% 30%; }
+.section.section--deep .split__text > p:not(.lead):not(.kicker) { color: #c9d6cf; }
