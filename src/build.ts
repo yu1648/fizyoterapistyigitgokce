@@ -38,8 +38,7 @@ async function buildPhotos() {
   const out = path.join(DIST, "assets/images/photos");
   await fs.mkdir(out, { recursive: true });
   const report: string[] = [];
-  const credits: string[] = ["Fotoğraf kaynakları (Pexels Lisansı — https://www.pexels.com/license/)", ""];
-  for (const slot of photoSlots) {
+    for (const slot of photoSlots) {
     const src = ["jpg", "jpeg", "png", "webp"].map((x) => path.join(PHOTOS, `${slot.name}.${x}`)).find(existsSync);
     if (!src) {
       report.push(`–  ${slot.name} (yok, isteğe bağlı)`);
@@ -51,13 +50,11 @@ async function buildPhotos() {
     for (const w of widths) {
       await sharp(base)
         .resize({ width: w, withoutEnlargement: true })
-        .webp({ quality: w >= 1920 ? 70 : 74, effort: 6 })
+        .webp({ quality: 86, effort: 6, smartSubsample: true })
         .toFile(path.join(out, `${slot.name}-${w}.webp`));
     }
     report.push(`✔  ${slot.name}`);
-    if (slot.source) credits.push(`${slot.name}: ${slot.credit} — ${slot.source}`);
   }
-  await fs.writeFile(path.join(out, "KAYNAKLAR.txt"), credits.join("\n") + "\n");
   console.log("Fotoğraflar:\n  " + report.join("\n  "));
 }
 
@@ -75,7 +72,7 @@ async function buildBrandAssets() {
   await (await onWhite(512, 44)).toFile(path.join(DIST, "icon-512.png"));
 
   // Paylaşım görseli 1200x630: solda logo ve iletişim, sağda fotoğraf
-  const heroSrc = path.join(PHOTOS, "hero.jpg");
+  const heroSrc = ["png", "jpg"].map((x) => path.join(PHOTOS, `hero.${x}`)).find(existsSync)!;
   const photo = await sharp(heroSrc).resize(620, 630, { fit: "cover", position: "right" }).toBuffer();
   const panel = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
     <rect width="1200" height="630" fill="#F8F9F6"/>

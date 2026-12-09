@@ -21,11 +21,10 @@ export type Service = {
 export const services: Service[] = [
   {
     slug: "ortopedik-fizyoterapi",
-    detailPhoto: { name: "yigit-yasli", alt: "Fizyoterapist Yiğit Gökce'nin yaşlı bir kadın danışanın omuz hareketini değerlendirmesi" },
     title: "Ortopedik Fizyoterapi",
     short: "Kas-iskelet sistemi rahatsızlıkları; bel, boyun, omuz ve diz ağrıları için kişiye özel fizyoterapi programları.",
-    photo: "hizmet-omurga",
-    photoAlt: "Fizyoterapistin bel ağrısı yaşayan bir danışanın sırt bölgesini değerlendirmesi",
+    photo: "yigit-yasli",
+    photoAlt: "Fizyoterapist Yiğit Gökce'nin yaşlı bir kadın danışanın omuz hareketini değerlendirmesi",
     icon: "spine",
     seoTitle: "Uşak Ortopedik Fizyoterapi | Bel, Boyun ve Eklem Ağrıları – Fzt. Yiğit Gökce",
     seoDesc:
@@ -47,11 +46,10 @@ export const services: Service[] = [
   },
   {
     slug: "manuel-terapi",
-    detailPhoto: { name: "yigit-manuel", alt: "Fizyoterapist Yiğit Gökce'nin genç bir danışana omuz bölgesinde manuel terapi uygulaması" },
     title: "Manuel Terapi",
     short: "Ağrı yönetimi, eklem hareketliliği ve fonksiyonel iyileşme için el ile uygulanan teknikler.",
-    photo: "hizmet-manuel",
-    photoAlt: "Fizyoterapistin danışanın boyun ve omuz bölgesine manuel uygulama yapması",
+    photo: "yigit-manuel",
+    photoAlt: "Fizyoterapist Yiğit Gökce'nin genç bir danışana omuz bölgesinde manuel terapi uygulaması",
     icon: "hands",
     seoTitle: "Uşak Manuel Terapi | Fizyoterapist Yiğit Gökce",
     seoDesc:
@@ -74,8 +72,8 @@ export const services: Service[] = [
     slug: "postur-ve-egzersiz-programlari",
     title: "Postür ve Egzersiz Programları",
     short: "Duruş bozukluklarına yönelik analiz ve kişiye özel, ölçülebilir egzersiz programları.",
-    photo: "hizmet-postur",
-    photoAlt: "Genç bir danışanın fizyoterapist eşliğinde dambılla omuz egzersizi yapması",
+    photo: "yigit-ortayas",
+    photoAlt: "Fizyoterapist Yiğit Gökce eşliğinde pilates topu üzerinde bant egzersizi yapan orta yaşlı bir kadın",
     icon: "posture",
     seoTitle: "Uşak Postür Analizi ve Egzersiz Programları | Fizyoterapi",
     seoDesc:
@@ -98,8 +96,8 @@ export const services: Service[] = [
     slug: "sporcu-fizyoterapi",
     title: "Sporcu Fizyoterapi",
     short: "Spor yaralanmaları sonrası rehabilitasyon ve performansı destekleyen kişiye özel çalışmalar.",
-    photo: "hizmet-sporcu",
-    photoAlt: "Fizyoterapistin sporcu bir danışanla bacak rehabilitasyon egzersizi yapması",
+    photo: "yigit-sporcu",
+    photoAlt: "Fizyoterapist Yiğit Gökce'nin genç bir sporcuyla diz hizalama egzersizi yapması",
     icon: "sport",
     seoTitle: "Uşak Sporcu Fizyoterapi | Spor Yaralanmaları Rehabilitasyonu – Fzt. Yiğit Gökce",
     seoDesc:
@@ -122,8 +120,8 @@ export const services: Service[] = [
     slug: "norolojik-rehabilitasyon",
     title: "Nörolojik Rehabilitasyon",
     short: "İnme, Parkinson, MS gibi nörolojik durumlarda hareket, denge ve günlük yaşam bağımsızlığına yönelik çalışmalar.",
-    photo: "hizmet-norolojik",
-    photoAlt: "Yaşlı bir kadının yürüteçle yürüme çalışması sırasında destek alması",
+    photo: "yigit-yasli2",
+    photoAlt: "Fizyoterapist Yiğit Gökce'nin yaşlı bir kadınla denge çalışması yapması",
     icon: "neuro",
     seoTitle: "Uşak Nörolojik Rehabilitasyon | İnme, Parkinson, MS Fizyoterapi",
     seoDesc:
@@ -146,8 +144,8 @@ export const services: Service[] = [
     slug: "evde-fizik-tedavi",
     title: "Evde Fizik Tedavi",
     short: "Kliniğe gelmekte zorlanan danışanlar için fizyoterapi hizmetinin ev ortamında sunulması.",
-    photo: "hizmet-evde",
-    photoAlt: "Ev ortamında koltuk değnekli yaşlı bir kadına destek verilmesi",
+    photo: "yigit-evde",
+    photoAlt: "Fizyoterapist Yiğit Gökce'nin ev ortamında yaşlı bir erkek danışanla bant egzersizi yapması",
     icon: "home",
     seoTitle: "Uşak Evde Fizik Tedavi | Evde Fizyoterapi Hizmeti",
     seoDesc:

@@ -3,7 +3,7 @@ import path from "node:path";
 import { site, fullAddress, mapsLink, mapsEmbed, waLink } from "./data/site";
 import { services, Service } from "./data/services";
 import { layout, pic, btn, sectionHead, pageHero, PageMeta, esc, telHref } from "./lib/html";
-import { icon } from "./lib/icons";
+import { icon, svcIcon } from "./lib/icons";
 
 const hasPortrait = ["jpg", "jpeg", "png", "webp"].some((x) =>
   existsSync(path.resolve(__dirname, "..", "photos", `yigit-gokce.${x}`)),
@@ -156,7 +156,7 @@ const serviceCards = () => `
       (s) => `
   <li>
     <a class="service-card" href="${serviceHref(s)}">
-      <span class="service-card__ico">${icon(s.icon)}</span>
+      <span class="service-card__ico">${svcIcon(s.icon)}</span>
       <h3>${s.title}</h3>
       <p>${s.short}</p>
       <span class="service-card__more" aria-hidden="true">${icon("arrow")}</span>
@@ -196,9 +196,10 @@ export const home = () => {
   };
   const ages = [
     { photo: "yigit-manuel", label: "Genç yetişkinler", alt: "Fizyoterapist Yiğit Gökce'nin genç bir danışana manuel terapi uygulaması" },
-    { photo: "orta-yas", label: "Orta yaş", alt: "Orta yaşlı bir erkeğin direnç bandıyla fizyoterapi egzersizi yapması" },
-    { photo: "hizmet-sporcu", label: "Sporcular", alt: "Sporcu bir danışanın rehabilitasyon egzersizi" },
-    { photo: "hizmet-norolojik", label: "İleri yaş", alt: "Yaşlı bir kadının yürüteçle yürüme çalışması" },
+    { photo: "yigit-ortayas", label: "Orta yaş", alt: "Fizyoterapist Yiğit Gökce eşliğinde bant egzersizi yapan orta yaşlı bir kadın" },
+    { photo: "yigit-sporcu", label: "Sporcular", alt: "Fizyoterapist Yiğit Gökce'nin genç bir sporcuyla diz hizalama egzersizi yapması" },
+    { photo: "yigit-yasli2", label: "İleri yaş", alt: "Fizyoterapist Yiğit Gökce'nin yaşlı bir kadınla denge çalışması yapması" },
+    { photo: "yigit-evde", label: "Evde hizmet", alt: "Fizyoterapist Yiğit Gökce'nin ev ortamında yaşlı bir erkek danışanla çalışması" },
   ];
   const body = `
 <section class="hero">
@@ -247,7 +248,7 @@ export const home = () => {
     ${sectionHead("Her Yaşa Uygun", '<span id="yas-baslik">Gençten Yaşlıya, Herkes İçin Fizyoterapi</span>', "Fizyoterapi; masa başı çalışan gençlerden sporculara, orta yaştan ileri yaştaki büyüklerimize kadar herkesin hareket kalitesini desteklemeyi amaçlar.")}
   </div>
   <ul class="ages__grid">
-    ${ages.map((a) => `<li class="age">${pic(a.photo, a.alt, { sizes: "(min-width:900px) 25vw, 50vw" })}<span class="age__label">${a.label}</span></li>`).join("")}
+    ${ages.map((a) => `<li class="age">${pic(a.photo, a.alt, { sizes: "(min-width:900px) 20vw, 50vw" })}<span class="age__label">${a.label}</span></li>`).join("")}
   </ul>
 </section>
 
@@ -287,13 +288,13 @@ export const home = () => {
   </div>
 </section>
 
-<section class="feature-banner" aria-labelledby="evde-baslik">
-  <div class="feature-banner__media">${pic("evde-fizik-tedavi", "Ev ortamında yaşlı bir kadınla sohbet eden bir sağlık çalışanı", { sizes: "100vw", big: true })}</div>
-  <div class="container feature-banner__inner">
-    <div class="feature-banner__text">
+<section class="section section--deep evde-band" aria-labelledby="evde-baslik">
+  <div class="container split">
+    <div class="split__media">${pic("yigit-evde", "Fizyoterapist Yiğit Gökce'nin ev ortamında yaşlı bir erkek danışanla bant egzersizi yapması", { ratio: "4/5", sizes: "(min-width:1024px) 42vw, 100vw" })}</div>
+    <div class="split__text">
       <p class="kicker kicker--light">Evde Fizik Tedavi</p>
       <h2 id="evde-baslik">Fizyoterapi Hizmeti Bulunduğunuz Yerde.</h2>
-      <p>Yaşlı bireyler, hareket etmekte zorlanan ve kliniğe ulaşmakta güçlük yaşayan danışanlar için fizyoterapi hizmeti ev ortamında sunulur.</p>
+      <p class="lead">Yaşlı bireyler, hareket etmekte zorlanan ve kliniğe ulaşmakta güçlük yaşayan danışanlar için fizyoterapi hizmeti ev ortamında sunulur.</p>
       <div class="btn-row">
         ${btn("/evde-fizik-tedavi/", "Detaylı Bilgi", "light", "arrow")}
         ${btn(telHref(), "Bilgi Al", "outline-light", "phone")}
@@ -380,15 +381,14 @@ export const serviceDetail = (s: Service) => {
       crumbSchema(crumbs),
       { "@context": "https://schema.org", "@type": "MedicalTherapy", name: s.title, description: s.seoDesc, url: `${site.url}/hizmetlerimiz/${s.slug}/`, provider: { "@id": orgId } },
     ],
-    preload: s.photo,
   };
   const others = services.filter((o) => o.slug !== s.slug);
   const body = `
-${pageHero({ kicker: "Hizmetlerimiz", title: s.title, lead: s.short, crumbs, photo: { name: s.photo, alt: s.photoAlt } })}
+${pageHero({ kicker: "Hizmetlerimiz", title: s.title, lead: s.short, crumbs })}
 <section class="section">
   <div class="container detail-grid">
     <div class="prose">
-      ${s.detailPhoto ? `<figure class="detail-photo">${pic(s.detailPhoto.name, s.detailPhoto.alt, { ratio: "4/3", sizes: "(min-width:1024px) 640px, 100vw" })}</figure>` : ""}
+      <figure class="detail-photo">${pic(s.photo, s.photoAlt, { ratio: "4/5", sizes: "(min-width:1024px) 560px, 100vw" })}</figure>
       <h2>Bu hizmet nedir?</h2>
       <p>${s.intro}</p>
       <h2>Kimler için uygundur?</h2>
@@ -413,7 +413,7 @@ ${pageHero({ kicker: "Hizmetlerimiz", title: s.title, lead: s.short, crumbs, pho
   <div class="container">
     ${sectionHead("Diğer Hizmetler", "İlginizi Çekebilir")}
     <ul class="chip-links">
-      ${others.map((o) => `<li><a href="${serviceHref(o)}">${icon(o.icon)}<span>${o.title}</span>${icon("chevron")}</a></li>`).join("")}
+      ${others.map((o) => `<li><a href="${serviceHref(o)}">${svcIcon(o.icon)}<span>${o.title}</span>${icon("chevron")}</a></li>`).join("")}
     </ul>
   </div>
 </section>
@@ -430,7 +430,6 @@ export const homeCare = () => {
     title: s.seoTitle + " – Fzt. Yiğit Gökce",
     description: s.seoDesc,
     jsonLd: [crumbSchema(crumbs), { "@context": "https://schema.org", "@type": "MedicalTherapy", name: "Evde Fizik Tedavi", description: s.seoDesc, url: `${site.url}/evde-fizik-tedavi/`, provider: { "@id": orgId } }],
-    preload: "evde-fizik-tedavi",
   };
   const body = `
 ${pageHero({
@@ -438,7 +437,6 @@ ${pageHero({
   title: "Fizyoterapi Hizmeti Bulunduğunuz Yerde.",
   lead: "Kliniğe ulaşmakta güçlük yaşayan danışanlar için değerlendirme ve fizyoterapi uygulamaları ev ortamında sunulur.",
   crumbs,
-  photo: { name: "evde-fizik-tedavi", alt: "Ev ortamında yaşlı bir kadınla sohbet eden bir sağlık çalışanı" },
 })}
 <section class="section">
   <div class="container">
@@ -453,7 +451,7 @@ ${pageHero({
 </section>
 <section class="section section--mint">
   <div class="container split">
-    <div class="split__media">${pic("hizmet-evde", "Ev ortamında koltuk değnekli yaşlı bir kadına destek verilmesi", { ratio: "4/5", sizes: "(min-width:1024px) 42vw, 100vw" })}</div>
+    <div class="split__media">${pic("yigit-evde", "Fizyoterapist Yiğit Gökce'nin ev ortamında yaşlı bir erkek danışanla bant egzersizi yapması", { ratio: "4/5", sizes: "(min-width:1024px) 42vw, 100vw" })}</div>
     <div class="split__text">
       <p class="kicker">Hizmet Kapsamı</p>
       <h2>Evde Fizyoterapi Süreci</h2>

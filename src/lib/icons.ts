@@ -35,3 +35,72 @@ export const icons: Record<string, string> = {
 };
 
 export const icon = (name: string) => icons[name] ?? "";
+
+/* ------------------------------------------------------------------
+   Hizmet ikonları: ayrıntılı, iki tonlu (müşteri örneğine göre)
+   ------------------------------------------------------------------ */
+const S = 'stroke="#245c59" stroke-linecap="round" stroke-linejoin="round" fill="none"';
+const F = 'fill="#bcd5ca"';
+const svc = (d: string) =>
+  `<svg class="svc-ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false">${d}</svg>`;
+
+export const svcIcons: Record<string, string> = {
+  spine: svc(`
+    <g ${S} stroke-width="1.6">
+      <path d="M11 17c-2 3-2 9 0 12M8 14c-3 5-3 13 0 18" opacity=".7"/>
+      <path d="M36 17c2 3 2 9 0 12M39 14c3 5 3 13 0 18" opacity=".7"/>
+    </g>
+    <g ${S} stroke-width="1.7">
+      <rect x="18.5" y="5.5" width="10" height="5" rx="2" ${F}/>
+      <rect x="19.5" y="12" width="10" height="5" rx="2" ${F}/>
+      <rect x="20" y="18.5" width="10" height="5" rx="2" ${F}/>
+      <rect x="19.5" y="25" width="10" height="5" rx="2" ${F}/>
+      <rect x="18.5" y="31.5" width="10" height="5" rx="2" ${F}/>
+      <rect x="17.5" y="38" width="9" height="4.5" rx="2" ${F}/>
+      <path d="M16.5 8h2M17.5 14.5h2M18 21h2M17.5 27.5h2M16.5 34h2M15.5 40.2h2"/>
+      <path d="M28.5 8h2M29.5 14.5h2M30 21h2M29.5 27.5h2M28.5 34h2M26.5 40.2h2"/>
+    </g>
+    <g ${S} stroke-width="2"><path d="M40 4v7M36.5 7.5h7"/><path d="M8 37v7M4.5 40.5h7"/></g>`),
+  sport: svc(`
+    <g ${S} stroke-width="1.6" opacity=".75"><path d="M4 19h8M2.5 24h9M5 29h7"/></g>
+    <circle cx="31" cy="8.5" r="3.8" fill="#bcd5ca" stroke="#245c59" stroke-width="1.7"/>
+    <g ${S} stroke-width="3.2">
+      <path d="M28.5 14.5 23.5 26"/>
+      <path d="M27.5 16.5 20 18.5l-3.5-4"/>
+      <path d="M27.5 16.5 33 21.5l4.5-3"/>
+      <path d="M23.5 26 30 30.5l-2.5 8.5"/>
+      <path d="M23.5 26 17.5 33l-6.5-.5"/>
+    </g>
+    <path d="M14 43h26" ${S} stroke-width="1.6"/>`),
+  hands: svc(`
+    <g ${S} stroke-width="1.7">
+      <path d="M21 3.5v7.5c-1.8.4-3 1.8-3 3.5 0 1.3.7 2.4 1.8 3h8.4c1.1-.6 1.8-1.7 1.8-3 0-1.7-1.2-3.1-3-3.5V3.5" ${F}/>
+      <path d="M19.8 21.5c-1.1.6-1.8 1.7-1.8 3 0 1.7 1.2 3.1 3 3.5V34h6v-6c1.8-.4 3-1.8 3-3.5 0-1.3-.7-2.4-1.8-3z" ${F}/>
+      <path d="M15 14.5c-1.5 1.8-1.5 5.2 0 7M33 14.5c1.5 1.8 1.5 5.2 0 7" opacity=".7"/>
+    </g>
+    <g ${S} stroke-width="1.8">
+      <path d="M5 25c0 8 4 15 12 18h4.5M8 24.5v5.5M11 25v6M14 26v6.5M17 27.5v6"/>
+      <path d="M43 25c0 8-4 15-12 18h-4.5M40 24.5v5.5M37 25v6M34 26v6.5M31 27.5v6"/>
+    </g>`),
+  posture: svc(`
+    <path d="M24 3v42" stroke="#245c59" stroke-width="1.3" stroke-dasharray="2 2.6" opacity=".55" fill="none"/>
+    <circle cx="24" cy="8.5" r="3.8" fill="#bcd5ca" stroke="#245c59" stroke-width="1.7"/>
+    <g ${S} stroke-width="3"><path d="M24 13.5v15M9 17.5h30M24 28.5l-5 14M24 28.5l5 14"/></g>
+    <g ${S} stroke-width="1.6" opacity=".75"><path d="M14 24.5c-2 2-2 6 0 8M34 24.5c2 2 2 6 0 8"/><path d="M5.5 14v7M42.5 14v7"/></g>`),
+  neuro: svc(`
+    <g ${S} stroke-width="1.7">
+      <path d="M24 10.5c-1.8-2.4-5.6-3.2-8.3-1.2-2.4-.2-4.7 1.6-5 4.1-2.6 1-3.9 4-2.7 6.6-2.1 1.8-2.2 5.1-.2 7 .1 2.7 2.4 4.8 5.1 4.7 1.2 2.4 4 3.6 6.6 2.7 1.5 1.2 3.3 1.3 4.5.6z" ${F}/>
+      <path d="M24 10.5c1.8-2.4 5.6-3.2 8.3-1.2 2.4-.2 4.7 1.6 5 4.1 2.6 1 3.9 4 2.7 6.6 2.1 1.8 2.2 5.1.2 7-.1 2.7-2.4 4.8-5.1 4.7-1.2 2.4-4 3.6-6.6 2.7-1.5 1.2-3.3 1.3-4.5.6z" ${F}/>
+      <path d="M24 10.5V35M15 15.5c2 .3 3.3 1.7 3.5 3.6M12.5 24c2.3-.6 4.4.2 5.5 2M17 30c1-1.6 2.6-2.3 4.3-2M33 15.5c-2 .3-3.3 1.7-3.5 3.6M35.5 24c-2.3-.6-4.4.2-5.5 2M31 30c-1-1.6-2.6-2.3-4.3-2"/>
+    </g>
+    <g ${S} stroke-width="2"><path d="M41 3v7M37.5 6.5h7"/></g>
+    <path d="M4 42h11l3-5 4 9 3.5-7 2.5 3H44" ${S} stroke-width="1.8"/>`),
+  home: svc(`
+    <g ${S} stroke-width="1.9">
+      <path d="M5 23 24 6.5 43 23"/>
+      <path d="M10 19v23h28V19"/>
+      <path d="M32 11V6h4v8.5"/>
+      <path d="M20.5 25h7v4.5H32v7h-4.5V41h-7v-4.5H16v-7h4.5z" ${F}/>
+    </g>`),
+};
+export const svcIcon = (name: string) => svcIcons[name] ?? icons[name] ?? "";
