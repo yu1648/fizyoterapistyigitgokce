@@ -1,0 +1,21 @@
+FİZYOTERAPİST YİĞİT GÖKCE — WORDPRESS TEMASI
+
+KURULUM (Hostinger)
+1. hPanel'de sitenize WordPress kurun (Web Siteleri > Yönet > WordPress / Otomatik Yükleyici).
+2. WordPress yönetim paneline girin: alanadiniz.com/wp-admin
+3. Görünüm > Temalar > Yeni Ekle > Tema Yükle > "fzt-yigit-gokce.zip" dosyasını seçip Şimdi Kur'a basın.
+4. Etkinleştir'e basın. Bütün sayfalar (Anasayfa, Hizmetlerimiz ve alt sayfaları, Hakkımızda,
+   Evde Fizik Tedavi, İletişim, KVKK) otomatik oluşturulur; ana sayfa ve kalıcı bağlantılar ayarlanır.
+
+AYARLAR
+- Telefon, adres, çalışma saatleri, Instagram ve randevu e-postası:
+  Görünüm > Özelleştir > Fizyoterapist Ayarları
+- Randevu talepleri: Yönetim panelinde sol menüdeki "Randevu Talepleri"
+  (talepler ayrıca e-postayla gelir; 90 gün sonra otomatik silinir)
+- E-postalar gelmezse "WP Mail SMTP" eklentisini kurup Hostinger e-posta hesabınızı tanımlayın.
+
+BİLMENİZ GEREKENLER
+- Sayfa tasarımı ve metinleri temanın içindedir; WordPress sayfa düzenleyicisinde yazılanlar
+  bu sayfalarda görünmez. Metin değişikliği için temanın parts/ klasöründeki dosyalar düzenlenir.
+- Tema kendi SEO etiketlerini (başlık, açıklama, yapılandırılmış veri) içerir; ayrıca bir SEO
+  eklentisi (Yoast vb.) kurulursa bu etiketler tekrarlanabilir.

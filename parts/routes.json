@@ -1,0 +1,50 @@
+{
+ "home": {
+  "title": "Uşak Fizyoterapist Yiğit Gökce | Fizik Tedavi ve Rehabilitasyon",
+  "menu": "Sağlıklı Hareket, Ağrısız Yaşam"
+ },
+ "hakkimizda": {
+  "title": "Hakkımızda | Fizyoterapist Yiğit Gökce – Uşak",
+  "menu": "Hakkımızda"
+ },
+ "evde-fizik-tedavi": {
+  "title": "Uşak Evde Fizik Tedavi | Evde Fizyoterapi Hizmeti – Fzt. Yiğit Gökce",
+  "menu": "Evde Fizik Tedavi"
+ },
+ "kvkk": {
+  "title": "KVKK Aydınlatma Metni | Fizyoterapist Yiğit Gökce",
+  "menu": "KVKK Aydınlatma Metni"
+ },
+ "iletisim": {
+  "title": "İletişim ve Randevu | Fizyoterapist Yiğit Gökce – Uşak",
+  "menu": "İletişim"
+ },
+ "hizmetlerimiz": {
+  "title": "Hizmetlerimiz | Uşak Fizik Tedavi ve Rehabilitasyon – Fzt. Yiğit Gökce",
+  "menu": "Hizmetlerimiz"
+ },
+ "hizmetlerimiz/manuel-terapi": {
+  "title": "Uşak Manuel Terapi | Fizyoterapist Yiğit Gökce",
+  "menu": "Manuel Terapi"
+ },
+ "hizmetlerimiz/postur-ve-egzersiz-programlari": {
+  "title": "Uşak Postür Analizi ve Egzersiz Programları | Fizyoterapi",
+  "menu": "Postür ve Egzersiz Programları"
+ },
+ "hizmetlerimiz/norolojik-rehabilitasyon": {
+  "title": "Uşak Nörolojik Rehabilitasyon | İnme, Parkinson, MS Fizyoterapi",
+  "menu": "Nörolojik Rehabilitasyon"
+ },
+ "hizmetlerimiz/ortopedik-fizyoterapi": {
+  "title": "Uşak Ortopedik Fizyoterapi | Bel, Boyun ve Eklem Ağrıları – Fzt. Yiğit Gökce",
+  "menu": "Ortopedik Fizyoterapi"
+ },
+ "hizmetlerimiz/sporcu-fizyoterapi": {
+  "title": "Uşak Sporcu Fizyoterapi | Spor Yaralanmaları Rehabilitasyonu – Fzt. Yiğit Gökce",
+  "menu": "Sporcu Fizyoterapi"
+ },
+ "404": {
+  "title": "Sayfa Bulunamadı | Fizyoterapist Yiğit Gökce",
+  "menu": "Aradığınız sayfa bulunamadı."
+ }
+}
